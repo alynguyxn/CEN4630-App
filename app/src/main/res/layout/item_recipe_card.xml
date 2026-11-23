@@ -12,7 +12,7 @@
     <!-- 1. Main White Recipe Card -->
     <androidx.cardview.widget.CardView
         android:id="@+id/cardRecipeMain"
-        android:layout_width="350dp"
+        android:layout_width="0dp"
         android:layout_height="160dp"
         android:layout_marginTop="18dp"
         app:cardBackgroundColor="#FFFFFF"

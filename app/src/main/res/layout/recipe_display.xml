@@ -1,83 +1,71 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#F4EFE4"
+    android:padding="16dp">
 
-    <androidx.core.widget.NestedScrollView
+    <Button
+        android:id="@+id/backButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="← Back"
+        android:layout_marginBottom="8dp"/>
+
+    <androidx.cardview.widget.CardView
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:background="#F4EFE4"
-        android:fillViewport="true"
-        android:importantForAccessibility="no"
-        android:contentDescription="Recipe results and energy score screen">
+        android:layout_height="wrap_content"
+        app:cardCornerRadius="16dp"
+        app:cardElevation="3dp"
+        app:cardBackgroundColor="#FFFFFF">
 
-        <LinearLayout
+        <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:gravity="center_horizontal"
-            android:orientation="vertical"
-            android:paddingBottom="30dp">
+            android:text="Recipes For You"
+            android:textSize="28sp"
+            android:textColor="#777777"
+            android:gravity="center"
+            android:padding="20dp"/>
+    </androidx.cardview.widget.CardView>
 
-            <!-- Top Header Card 1 -->
-            <androidx.cardview.widget.CardView
-                android:layout_width="350dp"
-                android:layout_height="75dp"
-                android:layout_marginTop="40dp"
-                app:cardCornerRadius="15dp">
+    <androidx.cardview.widget.CardView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="14dp"
+        app:cardCornerRadius="16dp"
+        app:cardElevation="3dp"
+        app:cardBackgroundColor="#FFFFFF">
 
-                <androidx.constraintlayout.widget.ConstraintLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent">
+        <TextView
+            android:id="@+id/textView2"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Your recommendations"
+            android:textSize="16sp"
+            android:textColor="#777777"
+            android:gravity="center"
+            android:padding="18dp"/>
+    </androidx.cardview.widget.CardView>
 
-                    <TextView
-                        android:id="@+id/textView"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Recipes For You"
-                        android:textSize="28sp"
-                        app:layout_constraintBottom_toBottomOf="parent"
-                        app:layout_constraintEnd_toEndOf="parent"
-                        app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toTopOf="parent" />
-                </androidx.constraintlayout.widget.ConstraintLayout>
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recyclerViewRecipes"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:layout_marginTop="14dp"
+        android:clipToPadding="false"
+        android:paddingBottom="12dp"/>
 
-            </androidx.cardview.widget.CardView>
+    <Button
+        android:id="@+id/randomizeButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Surprise Me Again"
+        android:layout_marginTop="8dp"/>
 
-            <!-- Top Header Card 2 -->
-            <androidx.cardview.widget.CardView
-                android:layout_width="350dp"
-                android:layout_height="50dp"
-                android:layout_marginTop="15dp"
-                app:cardCornerRadius="15dp">
 
-                <androidx.constraintlayout.widget.ConstraintLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent">
-
-                    <TextView
-                        android:id="@+id/textView2"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Energy Score: ________"
-                        android:textSize="20sp"
-                        app:layout_constraintBottom_toBottomOf="parent"
-                        app:layout_constraintEnd_toEndOf="parent"
-                        app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toTopOf="parent" />
-                </androidx.constraintlayout.widget.ConstraintLayout>
-            </androidx.cardview.widget.CardView>
-
-            <!-- RECYCLER VIEW FOR DYNAMIC RECIPES -->
-            <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/recyclerViewRecipes"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
-                android:nestedScrollingEnabled="false"
-                tools:listitem="@layout/item_recipe_card" />
-
-        </LinearLayout>
-    </androidx.core.widget.NestedScrollView>
-</androidx.constraintlayout.widget.ConstraintLayout>
+</LinearLayout>
