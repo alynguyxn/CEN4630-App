@@ -1,8 +1,10 @@
+
 package com.example.cen4630app;
 
 import android.os.Bundle;
 import android.widget.TextView;
 import android.widget.Toast;
+import android.widget.ImageView;
 
 import androidx.appcompat.app.AppCompatActivity;
 
@@ -33,9 +35,20 @@ public class RecipeDetailActivity extends AppCompatActivity {
             return;
         }
 
+        // Display the recipe image
+        ImageView detailImage = findViewById(R.id.detailImage);
+
+        detailImage.setImageResource(
+                recipe.getImageResource(this)
+        );
+
+        detailImage.setContentDescription(recipe.title);
+
+        // Display the recipe title
         ((TextView) findViewById(R.id.detailTitle))
                 .setText(recipe.title);
 
+        // Display recipe information
         ((TextView) findViewById(R.id.detailMeta))
                 .setText(
                         recipe.mood + " • " +
@@ -45,9 +58,11 @@ public class RecipeDetailActivity extends AppCompatActivity {
                                 recipe.energyMax
                 );
 
+        // Display ingredients
         ((TextView) findViewById(R.id.detailIngredients))
                 .setText(recipe.ingredients);
 
+        // Display instructions
         ((TextView) findViewById(R.id.detailInstructions))
                 .setText(recipe.instructions);
     }

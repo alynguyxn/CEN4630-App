@@ -1,3 +1,4 @@
+
 package com.example.cen4630app;
 
 import android.content.Context;
@@ -6,6 +7,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
+import android.widget.ImageView;
 
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
@@ -43,6 +45,13 @@ public class RecipeAdapter
         holder.title.setText(recipe.title);
         holder.time.setText(String.valueOf(recipe.minutes));
 
+        // Display the corresponding recipe image
+        holder.image.setImageResource(
+                recipe.getImageResource(context)
+        );
+
+        holder.image.setContentDescription(recipe.title);
+
         String difficulty;
 
         if (recipe.energyMax <= 4) {
@@ -74,6 +83,7 @@ public class RecipeAdapter
         TextView title;
         TextView time;
         TextView level;
+        ImageView image;
 
         RecipeHolder(@NonNull View itemView) {
             super(itemView);
@@ -81,6 +91,7 @@ public class RecipeAdapter
             title = itemView.findViewById(R.id.tvRecipeTitle);
             time = itemView.findViewById(R.id.tvTimeValue);
             level = itemView.findViewById(R.id.tvLevelValue);
+            image = itemView.findViewById(R.id.imgRecipe);
         }
     }
 }
