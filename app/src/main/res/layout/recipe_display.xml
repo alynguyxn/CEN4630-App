@@ -60,12 +60,4 @@
         android:clipToPadding="false"
         android:paddingBottom="12dp"/>
 
-    <Button
-        android:id="@+id/randomizeButton"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Surprise Me Again"
-        android:layout_marginTop="8dp"/>
-
-
 </LinearLayout>

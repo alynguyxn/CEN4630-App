@@ -100,8 +100,6 @@ public class RecipeDisplay extends AppCompatActivity {
             adapter.notifyDataSetChanged();
         }
 
-        findViewById(R.id.randomizeButton)
-                .setOnClickListener(v -> generateRecipes());
     }
 
     private void generateRecipes() {
